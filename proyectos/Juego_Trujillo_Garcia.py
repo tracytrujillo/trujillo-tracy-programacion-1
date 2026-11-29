@@ -27,31 +27,35 @@ Control de cambios
 
 """
 
+ ============================================================
+# Nombre del juego: Piedra, papel o tijera: Edición estilos
+# Integrantes: Tracy Trujillo y Fernanda García
+# Fecha: noviembre 2026
+# Materia: Programación I
+#
 # De qué trata:
 #   Jugador vs computadora. En cada ronda eliges un TIPO
 #   (piedra, papel o tijera) y una de sus 3 VARIANTES.
-#   Cada variante tiene un diseño y un PODER:
-#     - Fuerza: si ganas la ronda, sumas 2 puntos en vez de 1.
-#     - Escudo: si pierdes la ronda, tu rival no suma punto.
-#     - Suerte: si empatan, tú te llevas 1 punto.
-#   La computadora también elige variante, así que también usa poderes.
-#   GANAS si llegas primero a 5 puntos. PIERDES si la compu llega primero.
+#   Las variantes NO cambian las reglas: solo cambian el nombre,
+#   el dibujo y la frase que aparece (como escoger "skin").
+#   Cada victoria vale 1 punto.
+#   GANAS si llegas primero a 3 puntos. PIERDES si la compu llega primero.
 # ============================================================
 #
 # ESQUELETO: cada función dice QUIÉN la programa y QUÉ debe hacer,
 # paso por paso. Borren el "pass" y escriban el código bajo cada paso.
 # Los nombres y diseños son propuestas: cámbienlos si quieren.
 #
-# Responsables:
+# Responsables (propuesta, confirmar en la llamada):
 #   Fernanda -> crear_tabla_resultados, crear_variantes, jugada_compu,
-#               decidir_ganador, calcular_puntos
+#               decidir_ganador, mostrar_marcador
 #   Tracy    -> mostrar_reglas, mostrar_catalogo, mostrar_dibujo,
-#               pedir_numero, jugar_otra_vez
-#   Juntas   -> mostrar_marcador, main
+#               armar_frase, pedir_numero, jugar_otra_vez
+#   Juntas   -> main
 #
 # Importante: usamos NÚMEROS (índices) para todo:
 #   tipos:     0 = piedra, 1 = papel, 2 = tijera
-#   variantes: 0 = Fuerza, 1 = Escudo, 2 = Aleatorio
+#   variantes: 0, 1, 2 (las 3 versiones de cada tipo)
 # ============================================================
 
 import random   # para que la computadora elija al azar
@@ -77,7 +81,7 @@ def crear_variantes():
     """Crea y regresa la MATRIZ 3x3 con los nombres de las variantes.
 
     Fila = tipo (piedra, papel, tijera).
-    Columna = poder (Fuerza, Escudo, Suerte).
+    Columna = variante (0, 1, 2).
     Propuesta:
         piedra: Volcánica, Granito, Cuarzo
         papel:  Papiro, Cartón, Papel picado
@@ -108,50 +112,54 @@ def decidir_ganador(tipo_jugador, tipo_compu, tabla):
     pass
 
 
-def calcular_puntos(resultado, poder_jugador, poder_compu):
-    """Aplica los poderes y regresa [puntos_para_jugador, puntos_para_compu].
-
-    poder: 0 = Fuerza, 1 = Escudo, 2 = Suerte.
-    """
-    # Paso 1: empezar con puntos_j = 0 y puntos_c = 0
-    # Paso 2: if resultado == "gana":
-    #             si poder_jugador es Fuerza -> puntos_j = 2, si no -> 1
-    #             PERO si poder_compu es Escudo -> puntos_j = 0
-    # Paso 3: elif resultado == "pierde":
-    #             lo mismo pero al revés (para la compu)
-    # Paso 4: else (empate):
-    #             si poder_jugador es Suerte -> puntos_j = 1
-    #             si poder_compu es Suerte  -> puntos_c = 1
-    # Paso 5: regresar [puntos_j, puntos_c] con return
+def mostrar_marcador(ronda, puntos_jugador, puntos_compu):
+    """Imprime la ronda y los puntos de cada quien."""
+    # Paso 1: imprimir número de ronda
+    # Paso 2: imprimir puntos del jugador y de la compu
     pass
 
 
 # ------------------------------------------------------------
 # TRACY
 # ------------------------------------------------------------
-def mostrar_reglas(tipos, poderes, tabla):
-    """Muestra bienvenida, poderes y la tabla de quién le gana a quién.
-
-    Recorre la MATRIZ de resultados con dos for anidados.
-    """
-    # Paso 1: imprimir bienvenida y cómo se gana y se pierde (5 puntos)
-    # Paso 2: con un for, imprimir la lista de poderes y qué hace cada uno
-    # Paso 3: for dentro de for: recorrer la tabla e imprimir
-    #         ej. "piedra vs tijera: gana"
-    pass
+#arriba pondremos import time 
+def escribir(texto, velocidad):
+    """Imprime el texto como maquina de escribir a la velocidad indicada."""
+    for letra in texto: 
+        print(letra, end="", flush=True)
+        time.sleep(velocidad)
+    print()
 
 
-def mostrar_catalogo(tipos, poderes, variantes):
+def mostrar_reglas(tipos, tabla):
+    #Muestra bienvenida, cómo ganar y la tabla de quién le gana a quién.
+
+    escribir("PIEDRA, PAPEL O TIJERA:", 0.05) 
+    time.sleep(1)       
+    escribir("EDICIÓN PROPIEDADES" , 0.05)
+    time.sleep(1)
+    escribir("BIENVENID@ ¡ELIGE SABIAMENTE!" , 0.02)
+    time.sleep(1.2)
+    escribir("NAAA, IGUAL ES ALEATORIO...¡QUÉ TE DIVIERTAS!" , 0.05)
+
+    print("Ganas si llegas primero que yo a los 3 puntos")
+    print("Pierdes si yo llego primero...you lose I WIN ◔_◔ ")
+    for fila in range(3):
+             for columna in range(3):
+                 print(tipos[fila], "vs", tipos [columna], ":" , tabla [fila] [columna])
+    
+
+
+#def mostrar_catalogo(tipos, variantes):
     """Muestra todas las variantes recorriendo la MATRIZ con for anidados.
 
     Ej.  PIEDRA
-           1. Volcánica (Fuerza)
-           2. Granito (Escudo)
-           3. Cuarzo (Suerte)
+           1. Volcánica
+           2. Granito
+           3. Cuarzo
     """
-    # Paso 1: for por cada tipo (fila): imprimir el nombre del tipo
-    # Paso 2: for dentro: por cada variante (columna), imprimir
-    #         número, nombre y poder
+    # Paso 1: for por cada tipo (recorre la LISTA tipos): imprimir el nombre
+    # Paso 2: for dentro: por cada variante, imprimir número y nombre
     pass
 
 
@@ -164,6 +172,18 @@ def mostrar_dibujo(tipo):
     # Paso 1: if tipo == 0: imprimir dibujo de piedra
     # Paso 2: elif tipo == 1: imprimir dibujo de papel
     # Paso 3: else: imprimir dibujo de tijera
+    pass
+
+
+def armar_frase(resultado, nombre_jugador, nombre_compu):
+    """Regresa la frase creativa de la ronda según el resultado.
+
+    Ej. "¡Tu Volcánica derritió a Dorada!"
+    """
+    # Paso 1: if resultado == "gana": armar frase de victoria con los nombres
+    # Paso 2: elif resultado == "pierde": armar frase de derrota
+    # Paso 3: else: armar frase de empate
+    # Paso 4: regresar la frase con return
     pass
 
 
@@ -193,35 +213,27 @@ def jugar_otra_vez():
 # ------------------------------------------------------------
 # JUNTAS
 # ------------------------------------------------------------
-def mostrar_marcador(ronda, puntos_jugador, puntos_compu):
-    """Imprime la ronda y los puntos de cada quien."""
-    # Paso 1: imprimir número de ronda
-    # Paso 2: imprimir puntos del jugador y de la compu
-    pass
-
-
 def main():
     """Organiza el juego. Todas las variables viven aquí (no globales)."""
-    # Paso 1: crear las listas:
-    #         tipos = ["piedra", "papel", "tijera"]
-    #         poderes = ["Fuerza", "Escudo", "Suerte"]
+    # Paso 1: tipos = ["piedra", "papel", "tijera"]
     # Paso 2: crear las matrices con crear_tabla_resultados() y crear_variantes()
-    # Paso 3: meta = 5
-    # Paso 4: mostrar_reglas(...)
+    # Paso 3: meta = 3
+    # Paso 4: mostrar_reglas(tipos, tabla)
     # Paso 5: while True (para poder jugar varias partidas):
     #   5.1: puntos_jugador = 0, puntos_compu = 0, ronda = 0
     #   5.2: while puntos_jugador < meta and puntos_compu < meta:
     #        - ronda += 1 y mostrar_marcador(...)
-    #        - mostrar_catalogo(...)
+    #        - mostrar_catalogo(tipos, variantes)
     #        - tipo = pedir_numero("Elige tipo (1-3): ", 1, 3) - 1
     #        - variante = pedir_numero("Elige variante (1-3): ", 1, 3) - 1
     #        - mostrar_dibujo(tipo)
     #        - jugada = jugada_compu() -> tipo_c = jugada[0], variante_c = jugada[1]
     #        - imprimir qué eligió la compu y mostrar_dibujo(tipo_c)
-    #        - resultado = decidir_ganador(...)
-    #        - puntos = calcular_puntos(resultado, variante, variante_c)
-    #        - sumar puntos[0] al jugador y puntos[1] a la compu
-    #        - imprimir qué pasó en la ronda
+    #        - resultado = decidir_ganador(tipo, tipo_c, tabla)
+    #        - frase = armar_frase(resultado, variantes[tipo][variante],
+    #                              variantes[tipo_c][variante_c]) e imprimirla
+    #        - if resultado == "gana": puntos_jugador += 1
+    #          elif resultado == "pierde": puntos_compu += 1
     #   5.3: if puntos_jugador >= meta: "¡GANASTE!"  else: "Perdiste"
     #   5.4: if not jugar_otra_vez(): break
     # Paso 6: mensaje de despedida (final)
@@ -239,21 +251,21 @@ main()
 # - Aritméticos ................... ronda += 1, numero - 1, sumar puntos
 # - Relacionales .................. <, >=, ==
 # - Lógicos (and, or, not) ........ while de main, pedir_numero, paso 5.4
-# - 2+ if/elif/else ............... calcular_puntos, mostrar_dibujo, main
+# - 2+ if/elif/else ............... armar_frase, mostrar_dibujo, main
 # - while principal ............... main paso 5.2
 # - for ........................... mostrar_reglas, mostrar_catalogo
 # - break / continue .............. main 5.4 / pedir_numero
 # - Contadores .................... puntos y ronda
-# - Lista recorrida con for ....... poderes en mostrar_reglas
+# - Lista recorrida con for ....... tipos en mostrar_catalogo
 # - Matriz con for anidados ....... tabla y variantes
-# - 5+ funciones (3+ con return) .. 12 funciones; 7 con return, 3 de ellas con parámetros
-#                                   (decidir_ganador, calcular_puntos, pedir_numero)
+# - 5+ funciones (3+ con return) .. 12 funciones; 7 con return, 3 de ellas
+#                                   con parámetros (decidir_ganador,
+#                                   armar_frase, pedir_numero)
 # - main() y sin globales ......... main
 # - import ........................ random (explicarlo en el reporte)
 # - Docstrings y comentarios ...... todas las funciones
 # - Validación .................... pedir_numero y jugar_otra_vez
 # - Volver a jugar ................ jugar_otra_vez
-# - 5+ commits en 3 días .......... hacerlos en GitHub (sáb, dom, lun...)
+# - 5+ commits en 3 días .......... hacerlos en GitHub
 # - Extra opcional ................ pantalla final con turtle o pygame
 # ============================================================
-
