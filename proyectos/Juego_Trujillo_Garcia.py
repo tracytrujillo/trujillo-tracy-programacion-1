@@ -248,7 +248,12 @@ def jugar_partida(
         nom_j = f"{TIPOS[tipo_j].capitalize()} ({variantes[tipo_j][var_j]})"
         nom_c = f"{TIPOS[tipo_c].capitalize()} ({variantes[tipo_c][var_c]})"
         print(f"\nTu jugaste: {nom_j}  VS  Compu jugo: {nom_c}")
-
+        print("\nTu jugada:")
+        mostrar_dibujo(tipo_j)
+        print(armar_frase(tipo_j, var_j, variantes))
+        print("\nJugada de la compu:")
+        mostrar_dibujo(tipo_c)
+        print(armar_frase(tipo_c, var_c, variantes))
         resultado = decidir_ganador(tipo_j, tipo_c, tabla)
 
         # #Condicionales
@@ -305,53 +310,7 @@ def mostrar_cierre(resumen: dict[str, int | bool | list[str]]) -> None:
         print(f"  - {registro}")
 
 
-# ------------------------------------------------------------------------------
-# #Volver a jugar y #Organizacion
-# Pregunta al terminar si se desea jugar otra vez y coordina todo desde main()
-# pasando variables como parametros en lugar de usar globales mutables.
-# ------------------------------------------------------------------------------
-def preguntar_volver_a_jugar() -> bool:
-    """Pregunta si se desea jugar otra vez y valida la respuesta."""
-    # #Ciclos
-    while True:
-        resp = input("\n¿Quieres volver a jugar? (s/n): ").strip().lower()
-        # #Condicionales
-        if resp in ("s", "si", "sí"):
-            return True
-        elif resp in ("n", "no"):
-            return False
-        else:
-            print("Error: escribe 's' para sí o 'n' para no.")
 
-
-def main() -> None:
-    """Organiza el flujo del juego pasando las estructuras como parametros."""
-    tabla_resultados = crear_tabla_resultados()
-    variantes = crear_variantes()
-
-    mostrar_introduccion(variantes)
-    recorrer_matriz_variantes(variantes)
-
-    # #Ciclos
-    while True:
-        print("\nElige a cuantos puntos será la partida:")
-        print("  1. Partida rapida (a 3 puntos)")
-        print("  2. Partida estandar (a 5 puntos)")
-        opcion_meta = pedir_indice_en_rango("Elige 1 o 2: ", 1, 2)
-        meta_puntos = 3 if opcion_meta == 1 else 5
-
-        resumen = jugar_partida(tabla_resultados, variantes, meta_puntos)
-        mostrar_cierre(resumen)
-
-        # #Condicionales y #Ciclos
-        if not preguntar_volver_a_jugar():
-            print("\n¡Gracias por jugar! Nos vemos pronto.")
-            break
-
-
-# #Organizacion
-if __name__ == "__main__":
-    main()
  #-------------------------------------------------------------------------------
 
 
@@ -392,64 +351,86 @@ def mostrar_reglas(tipos, tabla):
     
 
 
-#def mostrar_catalogo(tipos, variantes):
-    """Muestra todas las variantes recorriendo la MATRIZ con for anidados.
+def mostrar_dibujo(tipo: int) -> None:
+    """Imprime el dibujo del tipo elegido (0 piedra, 1 papel, 2 tijera)."""
+    # #Condicionales
+    if tipo == 0:
+        print("   .-~~-.")
+        print("  /      \\")
+        print("  \\      /")
+        print("   '-..-'")
+    elif tipo == 1:
+        print("  +------+")
+        print("  |~~~~~~|")
+        print("  |~~~~~~|")
+        print("  +------+")
+    else:
+        print("  (O)   (O)")
+        print("     \\ /")
+        print("      X")
+        print("     / \\")
 
-    Ej.  PIEDRA
-           1. Volcánica
-           2. Granito
-           3. Cuarzo
-    """
-    # Paso 1: for por cada tipo (recorre la LISTA tipos): imprimir el nombre
-    # Paso 2: for dentro: por cada variante, imprimir número y nombre
-    pass
-
-
-def mostrar_dibujo(tipo):
-    """Imprime el dibujo (arte con caracteres) del tipo elegido.
-
-    Aquí va el diseño particular: un dibujo para piedra,
-    otro para papel y otro para tijera.
-    """
-    # Paso 1: if tipo == 0: imprimir dibujo de piedra
-    # Paso 2: elif tipo == 1: imprimir dibujo de papel
-    # Paso 3: else: imprimir dibujo de tijera
-    pass
-
-
-def armar_frase(resultado, nombre_jugador, nombre_compu):
-    """Regresa la frase creativa de la ronda según el resultado.
-
-    Ej. "¡Tu Volcánica derritió a Dorada!"
-    """
-    # Paso 1: if resultado == "gana": armar frase de victoria con los nombres
-    # Paso 2: elif resultado == "pierde": armar frase de derrota
-    # Paso 3: else: armar frase de empate
-    # Paso 4: regresar la frase con return
-    pass
+def armar_frase(tipo: int, variante: int, variantes: list[list[str]]) -> str:
+    """Arma y regresa la frase de entrada de la variante elegida."""
+    nombre = variantes[tipo][variante]
+    # #Condicionales
+    if tipo == 0:
+        accion = "llega a aplastar todo"
+    elif tipo == 1:
+        accion = "llega a envolver todo"
+    else:
+        accion = "llega a cortar todo"
+    return f"¡{TIPOS[tipo].capitalize()} {nombre} {accion}!"
 
 
-def pedir_numero(mensaje, minimo, maximo):
-    """Pide un número entre minimo y maximo y lo regresa como int.
 
-    Sirve para elegir tipo y variante. No deja que el juego truene:
-    repite la pregunta si está vacío, tiene letras o está fuera de rango.
-    """
-    # Paso 1: while True (se repite hasta tener respuesta válida)
-    # Paso 2: texto = input(mensaje)
-    # Paso 3: if texto == "" or not texto.isdigit(): avisar y continue
-    # Paso 4: numero = int(texto); si es menor que minimo o mayor
-    #         que maximo: avisar y continue
-    # Paso 5: return numero
-    pass
+# #Volver a jugar y #Organizacion
+# Pregunta al terminar si se desea jugar otra vez y coordina todo desde main()
+# pasando variables como parametros en lugar de usar globales mutables.
+# ------------------------------------------------------------------------------
+def preguntar_volver_a_jugar() -> bool:
+    """Pregunta si se desea jugar otra vez y valida la respuesta."""
+    # #Ciclos
+    while True:
+        resp = input("\n¿Quieres volver a jugar? (s/n): ").strip().lower()
+        # #Condicionales
+        if resp in ("s", "si", "sí"):
+            return True
+        elif resp in ("n", "no"):
+            return False
+        else:
+            print("Error: escribe 's' para sí o 'n' para no.")
 
 
-def jugar_otra_vez():
-    """Pregunta si quiere jugar otra vez. Regresa True o False."""
-    # Paso 1: pedir "s" o "n" con input() (pasar a minúsculas con .lower())
-    # Paso 2: si escribe otra cosa, volver a preguntar
-    # Paso 3: regresar True si es "s", False si es "n"
-    pass
+def main() -> None:
+    """Organiza el flujo del juego pasando las estructuras como parametros."""
+    tabla_resultados = crear_tabla_resultados()
+    variantes = crear_variantes()
+
+    mostrar_reglas(TIPOS, tabla_resultados)
+    recorrer_matriz_variantes(variantes)
+
+    # #Ciclos
+    while True:
+        print("\nElige a cuantos puntos será la partida:")
+        print("  1. Partida rapida (a 3 puntos)")
+        print("  2. Partida estandar (a 5 puntos)")
+        opcion_meta = pedir_indice_en_rango("Elige 1 o 2: ", 1, 2)
+        meta_puntos = 3 if opcion_meta == 1 else 5
+
+        resumen = jugar_partida(tabla_resultados, variantes, meta_puntos)
+        mostrar_cierre(resumen)
+
+        # #Condicionales y #Ciclos
+        if not preguntar_volver_a_jugar():
+            print("\n¡Gracias por jugar! Nos vemos pronto.")
+            break
+
+
+# #Organizacion
+if __name__ == "__main__":
+    main()
+
 
 
 # ------------------------------------------------------------
