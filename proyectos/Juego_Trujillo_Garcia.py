@@ -432,40 +432,6 @@ if __name__ == "__main__":
     main()
 
 
-
-# ------------------------------------------------------------
-# JUNTAS
-# ------------------------------------------------------------
-def main():
-    """Organiza el juego. Todas las variables viven aquí (no globales)."""
-    # Paso 1: tipos = ["piedra", "papel", "tijera"]
-    # Paso 2: crear las matrices con crear_tabla_resultados() y crear_variantes()
-    # Paso 3: meta = 3
-    # Paso 4: mostrar_reglas(tipos, tabla)
-    # Paso 5: while True (para poder jugar varias partidas):
-    #   5.1: puntos_jugador = 0, puntos_compu = 0, ronda = 0
-    #   5.2: while puntos_jugador < meta and puntos_compu < meta:
-    #        - ronda += 1 y mostrar_marcador(...)
-    #        - mostrar_catalogo(tipos, variantes)
-    #        - tipo = pedir_numero("Elige tipo (1-3): ", 1, 3) - 1
-    #        - variante = pedir_numero("Elige variante (1-3): ", 1, 3) - 1
-    #        - mostrar_dibujo(tipo)
-    #        - jugada = jugada_compu() -> tipo_c = jugada[0], variante_c = jugada[1]
-    #        - imprimir qué eligió la compu y mostrar_dibujo(tipo_c)
-    #        - resultado = decidir_ganador(tipo, tipo_c, tabla)
-    #        - frase = armar_frase(resultado, variantes[tipo][variante],
-    #                              variantes[tipo_c][variante_c]) e imprimirla
-    #        - if resultado == "gana": puntos_jugador += 1
-    #          elif resultado == "pierde": puntos_compu += 1
-    #   5.3: if puntos_jugador >= meta: "¡GANASTE!"  else: "Perdiste"
-    #   5.4: if not jugar_otra_vez(): break
-    # Paso 6: mensaje de despedida (final)
-    pass
-
-
-main()
-
-
 # ============================================================
 # CHECKLIST DE REQUISITOS (dónde se cumple cada uno)
 # - input() y print() ............ pedir_numero, jugar_otra_vez, todas
