@@ -1,23 +1,23 @@
- ============================================================
-# Nombre del juego: Piedra, papel o tijera: Edición estilos
+# ============================================================
+# Nombre del juego: Piedra, papel o tijera: Edición Skins
 # Integrantes: Tracy Trujillo y Fernanda García
 # Fecha: noviembre 2026
 # Materia: Programación I
 #
 # De qué trata:
 #   Jugador vs computadora. En cada ronda eliges un TIPO
-#   (piedra, papel o tijera) y una de sus 3 VARIANTES.
-#   Las variantes NO cambian las reglas: solo cambian el nombre,
-#   el dibujo y la frase que aparece (como escoger "skin").
-#   Cada victoria vale 1 punto.
-#   GANAS si llegas primero a 3 puntos. PIERDES si la compu llega primero.
+#   (piedra, papel o tijera) y una de sus 3 VARIANTES (skins).
+#   Las skins NO cambian las reglas: solo cambian el nombre,
+#   el dibujo y la frase que aparece.
+#   Cada victoria vale 1 punto, o 2 si llevas racha de victorias.
+#   Al inicio eliges partida a 3 o a 5 puntos.
+#   GANAS si llegas primero a la meta. PIERDES si la compu llega primero.
 # ============================================================
 
 
 import random   # para que la computadora elija al azar
 import time
 
-TIPOS: list[str] = ["piedra", "papel", "tijera"]
 
 def crear_tabla_resultados() -> list[list[str]]:
     """Crea y regresa la MATRIZ 3x3 de resultados.
@@ -86,30 +86,8 @@ def mostrar_marcador(ronda: int, puntos_jugador: int, puntos_compu: int) -> None
     print(f"Puntos Jugador: {puntos_jugador} | Puntos Compu: {puntos_compu}")
 
 
-def mostrar_introduccion(variantes: list[list[str]]) -> None:
-    """Muestra las reglas, variantes disponibles y condiciones de victoria o derrota."""
-    print("=" * 62)
-    print("   DUELO DE VARIANTES: PIEDRA, PAPEL O TIJERA")
-    print("=" * 62)
-    print("REGLAS:")
-    print("  - Piedra (0) vence a Tijera (2).")
-    print("  - Papel (1) vence a Piedra (0).")
-    print("  - Tijera (2) vence a Papel (1).")
-    print("  - Si ambos eligen el mismo tipo, es empate.")
-    print("\nVARIANTES DISPONIBLES:")
-    # #Ciclos y #Lista
-    for idx_tipo, nombre_tipo in enumerate(TIPOS):
-        lista_var = ", ".join(
-            f"{idx_var}: {nombre_var}" for idx_var, nombre_var in enumerate(variantes[idx_tipo])
-        )
-        print(f"  - {nombre_tipo.capitalize()} ({idx_tipo}) -> {lista_var}")
-    print("\nCOMO GANAR Y PERDER:")
-    print("  - Ganas la partida si alcanzas la meta de puntos antes que la compu.")
-    print("  - Pierdes la partida si la compu alcanza la meta primero.")
-    print("-" * 62)
 
-
-def recorrer_matriz_variantes(variantes: list[list[str]]) -> None:
+def recorrer_matriz_variantes(tipos, variantes: list[list[str]]) -> None: 
     """Recorre la matriz 3x3 de variantes usando ciclos for anidados."""
     print("\nCatalogo completo de variantes (recorrido matricial):")
     # #Ciclos
@@ -117,7 +95,7 @@ def recorrer_matriz_variantes(variantes: list[list[str]]) -> None:
         for col in range(len(variantes[fila])):
             # #Condicionales
             if col == 0:
-                print(f"  Tipo {TIPOS[fila].upper()}: {variantes[fila][col]}", end="")
+                print(f"  Tipo {tipos[fila].upper()}: {variantes[fila][col]}", end="") 
             else:
                 print(f" | {variantes[fila][col]}", end="")
         print()
@@ -149,13 +127,13 @@ def pedir_indice_en_rango(mensaje: str, minimo: int, maximo: int) -> int:
         return valor
 
 
-def pedir_jugada_jugador(variantes: list[list[str]]) -> list[int]:
+def pedir_jugada_jugador(tipos, variantes: list[list[str]]) -> list[int]:
     """Solicita y valida el tipo y la variante del jugador (numeros 0..2)."""
     print("\nElige tu tipo de ataque:")
     print("  0 = Piedra | 1 = Papel | 2 = Tijera")
     tipo_sel = pedir_indice_en_rango("Tipo (0-2): ", 0, 2)
 
-    print(f"\nElige variante de {TIPOS[tipo_sel]}:")
+    print(f"\nElige variante de {tipos[tipo_sel]}:")
     # #Ciclos
     for i, nombre in enumerate(variantes[tipo_sel]):
         print(f"  {i} = {nombre}")
@@ -170,7 +148,7 @@ def pedir_jugada_jugador(variantes: list[list[str]]) -> list[int]:
 # y una lista de historial de rondas recorrida con for.
 # ------------------------------------------------------------------------------
 def jugar_partida(
-    tabla: list[list[str]], variantes: list[list[str]], meta_puntos: int
+     tipos, tabla: list[list[str]], variantes: list[list[str]], meta_puntos: int
 ) -> dict[str, int | bool | list[str]]:
     """Ejecuta una partida hasta que alguien llegue a meta_puntos."""
     # #ContadoresYAcumuladores
@@ -186,19 +164,20 @@ def jugar_partida(
         ronda += 1
         mostrar_marcador(ronda, puntos_jugador, puntos_compu)
 
-        tipo_j, var_j = pedir_jugada_jugador(variantes)
+        tipo_j, var_j = pedir_jugada_jugador(tipos, variantes)
         tipo_c, var_c = jugada_compu()
 
         time.sleep(0.35)
-        nom_j = f"{TIPOS[tipo_j].capitalize()} ({variantes[tipo_j][var_j]})"
-        nom_c = f"{TIPOS[tipo_c].capitalize()} ({variantes[tipo_c][var_c]})"
+        nom_j = f"{tipos[tipo_j].capitalize()} ({variantes[tipo_j][var_j]})"
+        nom_c = f"{tipos[tipo_c].capitalize()} ({variantes[tipo_c][var_c]})"
+       
         print(f"\nTu jugaste: {nom_j}  VS  Compu jugo: {nom_c}")
         print("\nTu jugada:")
         mostrar_dibujo(tipo_j)
-        print(armar_frase(tipo_j, var_j, variantes))
+        print(armar_frase(tipos, tipo_j, var_j, variantes))
         print("\nJugada de la compu:")
         mostrar_dibujo(tipo_c)
-        print(armar_frase(tipo_c, var_c, variantes))
+        print(armar_frase(tipos, tipo_c, var_c, variantes))
         resultado = decidir_ganador(tipo_j, tipo_c, tabla)
 
         # #Condicionales
@@ -278,17 +257,17 @@ def escribir(texto, velocidad):
 
 
 def mostrar_reglas(tipos, tabla):
-       """Muestra bienvenida, cómo ganar y la tabla de quién le gana a quién."""
+    """Muestra bienvenida, cómo ganar y la tabla de quién le gana a quién."""
 
     escribir("PIEDRA, PAPEL O TIJERA:", 0.05) 
     time.sleep(1)       
-    escribir("EDICIÓN PROPIEDADES" , 0.05)
+    escribir("EDICIÓN SKINS" , 0.05)
     time.sleep(1)
     escribir("BIENVENID@ ¡ELIGE SABIAMENTE!" , 0.02)
     time.sleep(1.2)
-    escribir("NAAA, IGUAL ES ALEATORIO...¡QUÉ TE DIVIERTAS!" , 0.05)
+    escribir("NAAA, IGUAL ES ALEATORIO...¡QUE TE DIVIERTAS!" , 0.05)
 
-    print("Ganas si llegas primero que yo a los 3 puntos")
+    print("Si llegas antes que yo, ganas tu")
     print("Pierdes si yo llego primero...you lose I WIN ◔_◔ ")
     for fila in range(3):
              for columna in range(3):
@@ -315,7 +294,7 @@ def mostrar_dibujo(tipo: int) -> None:
         print("      X")
         print("     / \\")
 
-def armar_frase(tipo: int, variante: int, variantes: list[list[str]]) -> str:
+def armar_frase(tipos, tipo: int, variante: int, variantes: list[list[str]]) -> str:
     """Arma y regresa la frase de entrada de la variante elegida."""
     nombre = variantes[tipo][variante]
     # #Condicionales
@@ -325,7 +304,7 @@ def armar_frase(tipo: int, variante: int, variantes: list[list[str]]) -> str:
         accion = "llega a envolver todo"
     else:
         accion = "llega a cortar todo"
-    return f"¡{TIPOS[tipo].capitalize()} {nombre} {accion}!"
+    return f"¡{tipos[tipo].capitalize()} {nombre} {accion}!"
 
 
 
@@ -349,11 +328,12 @@ def preguntar_volver_a_jugar() -> bool:
 
 def main() -> None:
     """Organiza el flujo del juego pasando las estructuras como parametros."""
+    tipos = ["piedra", "papel", "tijera"]        
     tabla_resultados = crear_tabla_resultados()
     variantes = crear_variantes()
 
-    mostrar_reglas(TIPOS, tabla_resultados)
-    recorrer_matriz_variantes(variantes)
+    mostrar_reglas(tipos, tabla_resultados)          
+    recorrer_matriz_variantes(tipos, variantes)
 
     # #Ciclos
     while True:
@@ -363,7 +343,7 @@ def main() -> None:
         opcion_meta = pedir_indice_en_rango("Elige 1 o 2: ", 1, 2)
         meta_puntos = 3 if opcion_meta == 1 else 5
 
-        resumen = jugar_partida(tabla_resultados, variantes, meta_puntos)
+        resumen = jugar_partida(tipos, tabla_resultados, variantes, meta_puntos)
         mostrar_cierre(resumen)
 
         # #Condicionales y #Ciclos
@@ -375,31 +355,3 @@ def main() -> None:
 # #Organizacion
 if __name__ == "__main__":
     main()
-
-
-# ============================================================
-# CHECKLIST DE REQUISITOS (dónde se cumple cada uno)
-# - input() y print() ............ pedir_numero, jugar_otra_vez, todas
-# - Inicio, ganar, perder, final .. mostrar_reglas, main paso 5.3 y 6
-# - Números, cadenas, booleanos ... puntos, nombres, True/False
-# - Aritméticos ................... ronda += 1, numero - 1, sumar puntos
-# - Relacionales .................. <, >=, ==
-# - Lógicos (and, or, not) ........ while de main, pedir_numero, paso 5.4
-# - 2+ if/elif/else ............... armar_frase, mostrar_dibujo, main
-# - while principal ............... main paso 5.2
-# - for ........................... mostrar_reglas, mostrar_catalogo
-# - break / continue .............. main 5.4 / pedir_numero
-# - Contadores .................... puntos y ronda
-# - Lista recorrida con for ....... tipos en mostrar_catalogo
-# - Matriz con for anidados ....... tabla y variantes
-# - 5+ funciones (3+ con return) .. 12 funciones; 7 con return, 3 de ellas
-#                                   con parámetros (decidir_ganador,
-#                                   armar_frase, pedir_numero)
-# - main() y sin globales ......... main
-# - import ........................ random (explicarlo en el reporte)
-# - Docstrings y comentarios ...... todas las funciones
-# - Validación .................... pedir_numero y jugar_otra_vez
-# - Volver a jugar ................ jugar_otra_vez
-# - 5+ commits en 3 días .......... hacerlos en GitHub
-# - Extra opcional ................ pantalla final con turtle o pygame
-# ============================================================
