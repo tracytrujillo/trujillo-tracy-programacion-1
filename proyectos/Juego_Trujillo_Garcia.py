@@ -1,32 +1,3 @@
-""" 
-Juego: Piedra, papel o tijera 
-Nombres: Tracy Fernanda Trujillo González y Fernanda Michelle Garcia González.
-26 de noviembre de 2026
-
-"""  
-
-"""
-Juego: piedra, papel o tijera 
-Inicio, reglas claras, una forma de ganar, una forma de perder, y un final. 
-
-Requisitos:
-Juego de consola
-Tipos de datos y operadores 
-Condicionales (al menos 2 estructuras if/ elif / else)
-Ciclos
-Contadores y acumuladores
-Lista
-Matriz
-Funciones
-Organización
-Libreria estandar
-Documentación
-Validación
-Volver a jugar
-Control de cambios
-
-"""
-
  ============================================================
 # Nombre del juego: Piedra, papel o tijera: Edición estilos
 # Integrantes: Tracy Trujillo y Fernanda García
@@ -41,39 +12,13 @@ Control de cambios
 #   Cada victoria vale 1 punto.
 #   GANAS si llegas primero a 3 puntos. PIERDES si la compu llega primero.
 # ============================================================
-#
-# ESQUELETO: cada función dice QUIÉN la programa y QUÉ debe hacer,
-# paso por paso. Borren el "pass" y escriban el código bajo cada paso.
-# Los nombres y diseños son propuestas: cámbienlos si quieren.
-#
-# Responsables (propuesta, confirmar en la llamada):
-#   Fernanda -> crear_tabla_resultados, crear_variantes, jugada_compu,
-#               decidir_ganador, mostrar_marcador
-#   Tracy    -> mostrar_reglas, mostrar_catalogo, mostrar_dibujo,
-#               armar_frase, pedir_numero, jugar_otra_vez
-#   Juntas   -> main
-#
-# Importante: usamos NÚMEROS (índices) para todo:
-#   tipos:     0 = piedra, 1 = papel, 2 = tijera
-#   variantes: 0, 1, 2 (las 3 versiones de cada tipo)
-# ============================================================
+
 
 import random   # para que la computadora elija al azar
 import time
 
-# ------------------------------------------------------------------------------
-# #Tipos de datos y operadores
-# Tipos base (list, str, int, bool) y operadores aritmeticos, relacionales y
-# logicos (and, or, not) usados para controlar reglas, puntajes y flujo.
-# ------------------------------------------------------------------------------
 TIPOS: list[str] = ["piedra", "papel", "tijera"]
 
-
-# ------------------------------------------------------------------------------
-# #Funciones y #Matriz
-# Funciones con def y docstring, varias con parametros y return, apoyadas en
-# matrices 3x3 para resultados y variantes.
-# ------------------------------------------------------------------------------
 def crear_tabla_resultados() -> list[list[str]]:
     """Crea y regresa la MATRIZ 3x3 de resultados.
 
@@ -333,7 +278,7 @@ def escribir(texto, velocidad):
 
 
 def mostrar_reglas(tipos, tabla):
-    #Muestra bienvenida, cómo ganar y la tabla de quién le gana a quién.
+       """Muestra bienvenida, cómo ganar y la tabla de quién le gana a quién."""
 
     escribir("PIEDRA, PAPEL O TIJERA:", 0.05) 
     time.sleep(1)       
