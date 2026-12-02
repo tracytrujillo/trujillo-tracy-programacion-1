@@ -230,24 +230,9 @@ def mostrar_cierre(resumen: dict[str, int | bool | list[str]]) -> None:
     )
     print("\nResumen ronda por ronda:")
     # #Lista y #Ciclos
-    for registro in resumen["historial"]:  # type: ignore[union-attr]
+    for registro in resumen["historial"]:  
         print(f"  - {registro}")
 
-
-
- #-------------------------------------------------------------------------------
-
-
-
-
-
-
-
-
-# ------------------------------------------------------------
-# TRACY
-# ------------------------------------------------------------
-#arriba pondremos import time 
 def escribir(texto, velocidad):
     """Imprime el texto como maquina de escribir a la velocidad indicada."""
     for letra in texto: 
